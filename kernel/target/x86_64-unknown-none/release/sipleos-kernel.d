@@ -1,0 +1,1 @@
+C:\Users\halva\Documents\GitHub\SipleOS\kernel\target\x86_64-unknown-none\release\sipleos-kernel: C:\Users\halva\Documents\GitHub\SipleOS\kernel\src\main.rs C:\Users\halva\Documents\GitHub\SipleOS\kernel\src\modules\framebuffer.rs
