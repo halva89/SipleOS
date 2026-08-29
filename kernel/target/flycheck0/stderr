@@ -1,5 +1,5 @@
-   0.144530500s  INFO prepare_target{force=false package_id=sipleos-kernel v0.1.0 (C:\Users\halva\Documents\GitHub\SipleOS\kernel) target="sipleos-kernel"}: cargo::core::compiler::fingerprint: fingerprint error for sipleos-kernel v0.1.0 (C:\Users\halva\Documents\GitHub\SipleOS\kernel)/Check { test: false }/TargetInner { name: "sipleos-kernel", doc: true, ..: with_path("C:\\Users\\halva\\Documents\\GitHub\\SipleOS\\kernel\\src\\main.rs", Edition2021) }
-   0.144727100s  INFO prepare_target{force=false package_id=sipleos-kernel v0.1.0 (C:\Users\halva\Documents\GitHub\SipleOS\kernel) target="sipleos-kernel"}: cargo::core::compiler::fingerprint:     err: failed to read `C:\Users\halva\Documents\GitHub\SipleOS\kernel\target\x86_64-unknown-none\debug\.fingerprint\sipleos-kernel-99a7ca317f28d4bf\bin-sipleos-kernel`
+   0.106672400s  INFO prepare_target{force=false package_id=sipleos-kernel v0.1.0 (C:\Users\halva\Documents\GitHub\SipleOS\kernel) target="sipleos-kernel"}: cargo::core::compiler::fingerprint: fingerprint error for sipleos-kernel v0.1.0 (C:\Users\halva\Documents\GitHub\SipleOS\kernel)/Check { test: false }/TargetInner { name: "sipleos-kernel", doc: true, ..: with_path("C:\\Users\\halva\\Documents\\GitHub\\SipleOS\\kernel\\src\\main.rs", Edition2021) }
+   0.107387900s  INFO prepare_target{force=false package_id=sipleos-kernel v0.1.0 (C:\Users\halva\Documents\GitHub\SipleOS\kernel) target="sipleos-kernel"}: cargo::core::compiler::fingerprint:     err: failed to read `C:\Users\halva\Documents\GitHub\SipleOS\kernel\target\x86_64-unknown-none\debug\.fingerprint\sipleos-kernel-99a7ca317f28d4bf\bin-sipleos-kernel`
 
 Caused by:
     Не удается найти указанный файл. (os error 2)
@@ -26,8 +26,8 @@ Stack backtrace:
   18: git_midx_writer_dump
   19: BaseThreadInitThunk
   20: RtlUserThreadStart
-   0.160299300s  INFO prepare_target{force=false package_id=sipleos-kernel v0.1.0 (C:\Users\halva\Documents\GitHub\SipleOS\kernel) target="sipleos-kernel"}: cargo::core::compiler::fingerprint: fingerprint error for sipleos-kernel v0.1.0 (C:\Users\halva\Documents\GitHub\SipleOS\kernel)/Check { test: true }/TargetInner { name: "sipleos-kernel", doc: true, ..: with_path("C:\\Users\\halva\\Documents\\GitHub\\SipleOS\\kernel\\src\\main.rs", Edition2021) }
-   0.160332600s  INFO prepare_target{force=false package_id=sipleos-kernel v0.1.0 (C:\Users\halva\Documents\GitHub\SipleOS\kernel) target="sipleos-kernel"}: cargo::core::compiler::fingerprint:     err: failed to read `C:\Users\halva\Documents\GitHub\SipleOS\kernel\target\x86_64-unknown-none\debug\.fingerprint\sipleos-kernel-2ebd616d7acb07e9\test-bin-sipleos-kernel`
+   0.121107100s  INFO prepare_target{force=false package_id=sipleos-kernel v0.1.0 (C:\Users\halva\Documents\GitHub\SipleOS\kernel) target="sipleos-kernel"}: cargo::core::compiler::fingerprint: fingerprint error for sipleos-kernel v0.1.0 (C:\Users\halva\Documents\GitHub\SipleOS\kernel)/Check { test: true }/TargetInner { name: "sipleos-kernel", doc: true, ..: with_path("C:\\Users\\halva\\Documents\\GitHub\\SipleOS\\kernel\\src\\main.rs", Edition2021) }
+   0.121132600s  INFO prepare_target{force=false package_id=sipleos-kernel v0.1.0 (C:\Users\halva\Documents\GitHub\SipleOS\kernel) target="sipleos-kernel"}: cargo::core::compiler::fingerprint:     err: failed to read `C:\Users\halva\Documents\GitHub\SipleOS\kernel\target\x86_64-unknown-none\debug\.fingerprint\sipleos-kernel-2ebd616d7acb07e9\test-bin-sipleos-kernel`
 
 Caused by:
     Не удается найти указанный файл. (os error 2)

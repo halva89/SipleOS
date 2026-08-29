@@ -15,20 +15,26 @@ fn offset(row: usize, col: usize) -> usize {
 fn putc_xy(row: usize, col: usize, c: u8, color: u8) {
     let off = offset(row, col);
     unsafe {
-        VGA_BUF.add(off).write(c);
-        VGA_BUF.add(off + 1).write(color);
+        core::ptr::write_volatile(VGA_BUF.add(off), c);
+        core::ptr::write_volatile(VGA_BUF.add(off + 1), color);
+    }
+}
+
+fn getc_xy(row: usize, col: usize) -> u16 {
+    let off = offset(row, col);
+    unsafe {
+        let c = core::ptr::read_volatile(VGA_BUF.add(off));
+        let color = core::ptr::read_volatile(VGA_BUF.add(off + 1));
+        u16::from_le_bytes([c, color])
     }
 }
 
 fn scroll() {
-    unsafe {
-        for row in 1..HEIGHT {
-            for col in 0..WIDTH {
-                let src = offset(row, col);
-                let dst = offset(row - 1, col);
-                VGA_BUF.add(dst).write(VGA_BUF.add(src).read());
-                VGA_BUF.add(dst + 1).write(VGA_BUF.add(src + 1).read());
-            }
+    for row in 1..HEIGHT {
+        for col in 0..WIDTH {
+            let cell = getc_xy(row, col);
+            let (c, color) = (cell as u8, (cell >> 8) as u8);
+            putc_xy(row - 1, col, c, color);
         }
     }
     for col in 0..WIDTH {
@@ -69,6 +75,13 @@ pub fn clear() {
             putc_xy(row, col, b' ', 0x07);
         }
     }
+    // дополнительно: выставить курсор VGA за пределы экрана
+    unsafe {
+        core::ptr::write_volatile(0x3D4 as *mut u8, 0x0E);   // Cursor High
+        core::ptr::write_volatile(0x3D5 as *mut u8, 0xFF);
+        core::ptr::write_volatile(0x3D4 as *mut u8, 0x0F);   // Cursor Low
+        core::ptr::write_volatile(0x3D5 as *mut u8, 0xFF);
+    }
     ROW.store(0, Ordering::Relaxed);
     COL.store(0, Ordering::Relaxed);
 }
@@ -86,22 +99,21 @@ pub fn println(s: &str, color: u8) {
 
 pub fn ok(msg: &str) {
     print("[  ", 0x07);
-    print("OK", 0x0A);       // зелёный
+    print("OK", 0x0A);
     print("  ] ", 0x07);
     println(msg, 0x07);
-    // мигающий пробел
 }
 
 pub fn fail(msg: &str) {
     print("[  ", 0x07);
-    print("FAIL", 0x0C);     // красный
+    print("FAIL", 0x0C);
     print(" ] ", 0x07);
     println(msg, 0x07);
 }
 
 pub fn info(msg: &str) {
     print("[  ", 0x07);
-    print("INFO", 0x0E);     // жёлтый
+    print("INFO", 0x0E);
     print(" ] ", 0x07);
     println(msg, 0x07);
 }
