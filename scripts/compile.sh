@@ -14,16 +14,9 @@ echo "[OK] Stage 1: $(stat -c%s bootloader/stage1.bin) байт"
 nasm -f bin bootloader/stage2.asm -o bootloader/stage2.bin || exit 1
 echo "[OK] Stage 2: $(stat -c%s bootloader/stage2.bin) байт"
 
-# 3. Компиляция ядра через Cargo
-export CARGO_HOME="/c/Users/halva/.cargo"
-export CARGO_TARGET_X86_64_UNKNOWN_NONE_LINKER="$RUSTUP_BIN/rust-lld.exe"
-export RUSTFLAGS="-C link-arg=-Tlayout.ld -C link-arg=-static"
-"$CARGO" build --release --manifest-path kernel/Cargo.toml --target x86_64-unknown-none || exit 1
-echo "[OK] Ядро (ELF) скомпилировано"
-
-# 4. Конвертация ELF → flat binary
-"$LLVM_OBJCOPY" -O binary kernel/target/x86_64-unknown-none/release/sipleos-kernel kernel/kernel.bin || exit 1
-echo "[OK] Ядро: $(stat -c%s kernel/kernel.bin) байт"
+# 3. Компиляция ядра (asm) — напрямую в flat binary
+nasm -f bin kernel/kernel.asm -o kernel/kernel.bin || exit 1
+echo "[OK] Ядро (asm): $(stat -c%s kernel/kernel.bin) байт"
 
 # 5. Создание диск-образа
 dd if=/dev/zero of=disk.img bs=512 count=2880 2>/dev/null

@@ -22,4 +22,5 @@ qemu-system-x86_64 \
     -drive format=raw,file=disk.img \
     -m 512M \
     -vga std \
+    -serial file:serial.log \
     -monitor stdio
